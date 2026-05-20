@@ -42,11 +42,11 @@ def get_device(gpu=None):
     try:
         gpu_index = int(gpu_text)
     except ValueError as exc:
-        raise ValueError("--gpu must be an integer GPU id, cuda:N, cpu, or -1") from exc
+        raise ValueError("--device/--gpu must be an integer GPU id, cuda:N, cpu, or -1") from exc
 
     device_count = torch.cuda.device_count()
     if gpu_index < 0 or gpu_index >= device_count:
-        raise ValueError(f"--gpu {gpu_index} is invalid, available GPU ids: 0-{device_count - 1}")
+        raise ValueError(f"--device/--gpu {gpu_index} is invalid, available GPU ids: 0-{device_count - 1}")
 
     torch.cuda.set_device(gpu_index)
     torch.backends.cudnn.benchmark = True

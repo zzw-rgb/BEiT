@@ -8,13 +8,13 @@ from utils import loaddataset
 from utils import run_utils
 
 
-def get_device(gpu=None):
+def get_device(device=None):
     """优先使用命令行指定的 GPU；没有 CUDA 时自动回退到 CPU。"""
-    return run_utils.get_device(gpu)
+    return run_utils.get_device(device)
 
 
 def train(args):
-    device = get_device(args.gpu)
+    device = get_device(args.device)
     run_utils.log_info(f"[Stage1] device={device}")
 
     # 第一阶段只需要图片本身；标签会被数据集返回，但不会参与 masked modeling loss。
@@ -131,7 +131,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train BEiT stage1")
     parser.add_argument("--batch_size", default=128, type=int, help="batch size")
     parser.add_argument("--max_epoch", default=1000, type=int, help="pretraining epochs")
-    parser.add_argument("--gpu", default=config.gpu_name, type=str, help="GPU id to use, e.g. 0/1; use cpu or -1 for CPU")
+    parser.add_argument(
+        "--device",
+        "--gpu",
+        dest="device",
+        default=config.gpu_name,
+        type=str,
+        help="Device to use, e.g. cuda:0/0/cpu/-1",
+    )
     parser.add_argument("--num_workers", default=0, type=int, help="data loader workers")
     parser.add_argument("--image_size", default=config.image_size, type=int, help="input image size")
     parser.add_argument("--patch_size", default=config.patch_size, type=int, help="patch size")
